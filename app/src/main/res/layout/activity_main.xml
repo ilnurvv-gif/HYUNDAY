@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0D1016"
+    android:padding="16dp">
+
+    <!-- Левая панель: Часы, дата и GPS-спидометр -->
+    <LinearLayout
+        android:id="@+id/leftPanel"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/card_bg"
+        android:padding="16dp"
+        android:layout_marginBottom="12dp"
+        android:layout_marginEnd="12dp"
+        app:layout_constraintWidth_percent="0.30"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/dockBar"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextClock
+            android:id="@+id/clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format24Hour="HH:mm"
+            android:textColor="#FFFFFF"
+            android:textSize="48sp"
+            android:textStyle="bold" />
+
+        <TextClock
+            android:id="@+id/date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format24Hour="EEE, d MMM"
+            android:textColor="#9AA0A6"
+            android:textSize="17sp"
+            android:layout_marginBottom="20dp" />
+
+        <LinearLayout
+            android:layout_width="168dp"
+            android:layout_height="168dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/speed_circle_bg">
+
+            <TextView
+                android:id="@+id/tvSpeed"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textColor="#FFFFFF"
+                android:textSize="56sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="км/ч"
+                android:textColor="#4FC3F7"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvGpsStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="GPS: поиск..."
+            android:textColor="#788296"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- Правая область: 2 универсальных слота под виджеты -->
+    <LinearLayout
+        android:id="@+id/widgetsContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:weightSum="2"
+        android:layout_marginBottom="12dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/dockBar"
+        app:layout_constraintStart_toEndOf="@id/leftPanel"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Слот 1 -->
+        <FrameLayout
+            android:id="@+id/slotContainer1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/card_bg"
+            android:padding="8dp"
+            android:layout_marginEnd="6dp">
+
+            <FrameLayout
+                android:id="@+id/widgetHost1"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <LinearLayout
+                android:id="@+id/slotControls1"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="#CC10141C"
+                android:visibility="gone">
+
+                <Button
+                    android:id="@+id/btnAddWidget1"
+                    android:layout_width="180dp"
+                    android:layout_height="56dp"
+                    android:text="Выбрать виджет"
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/btn_accent_bg"
+                    android:layout_marginBottom="12dp" />
+
+                <Button
+                    android:id="@+id/btnRemoveWidget1"
+                    android:layout_width="180dp"
+                    android:layout_height="52dp"
+                    android:text="Удалить"
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/btn_danger_bg" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Слот 2 -->
+        <FrameLayout
+            android:id="@+id/slotContainer2"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/card_bg"
+            android:padding="8dp"
+            android:layout_marginStart="6dp">
+
+            <FrameLayout
+                android:id="@+id/widgetHost2"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <LinearLayout
+                android:id="@+id/slotControls2"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="#CC10141C"
+                android:visibility="gone">
+
+                <Button
+                    android:id="@+id/btnAddWidget2"
+                    android:layout_width="180dp"
+                    android:layout_height="56dp"
+                    android:text="Выбрать виджет"
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/btn_accent_bg"
+                    android:layout_marginBottom="12dp" />
+
+                <Button
+                    android:id="@+id/btnRemoveWidget2"
+                    android:layout_width="180dp"
+                    android:layout_height="52dp"
+                    android:text="Удалить"
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/btn_danger_bg" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Нижняя панель (Док) с крупными кнопками -->
+    <LinearLayout
+        android:id="@+id/dockBar"
+        android:layout_width="0dp"
+        android:layout_height="76dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="@drawable/card_bg"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <Button
+            android:id="@+id/btnApps"
+            android:layout_width="180dp"
+            android:layout_height="58dp"
+            android:text="Приложения"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:background="@drawable/btn_bg"
+            android:layout_marginEnd="14dp" />
+
+        <Button
+            android:id="@+id/btnSettings"
+            android:layout_width="180dp"
+            android:layout_height="58dp"
+            android:text="Настройки"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:background="@drawable/btn_bg"
+            android:layout_marginEnd="14dp" />
+
+        <Button
+            android:id="@+id/btnEditMode"
+            android:layout_width="180dp"
+            android:layout_height="58dp"
+            android:text="Готово"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:background="@drawable/btn_accent_bg"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Шторка приложений поверх экрана -->
+    <LinearLayout
+        android:id="@+id/appsOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="#F20D1016"
+        android:padding="20dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Все приложения"
+                android:textColor="#FFFFFF"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnCloseApps"
+                android:layout_width="140dp"
+                android:layout_height="52dp"
+                android:text="Закрыть"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/btn_bg" />
+        </LinearLayout>
+
+        <GridView
+            android:id="@+id/appsGrid"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:numColumns="5"
+            android:horizontalSpacing="12dp"
+            android:verticalSpacing="12dp"
+            android:stretchMode="columnWidth" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
